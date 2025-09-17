@@ -16,6 +16,7 @@ description = "Convert eBooks to audiobooks with chapters and metadata"
 authors = [
     { name = "Drew Thomasson" }
 ]
+dynamic = ["version"]
 dependencies = [
 	"argostranslate",
 	"beautifulsoup4",
@@ -32,10 +33,11 @@ dependencies = [
 	"iso-639",
 	"jieba",
 	"soynlp",
-	"pythainlp">
+	"pythainlp",
 	"pydub",
 	"pyannote-audio",
 	"mutagen",
+	"num2words",
 	"nvidia-ml-py",
 	"PyOpenGL",
 	"pypinyin",
@@ -52,7 +54,7 @@ dependencies = [
 	"torchvggish"
 ]
 readme = "README.md"
-requires-python = ">3.9,<3.13"
+requires-python = ">=3.10,<3.13"
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
