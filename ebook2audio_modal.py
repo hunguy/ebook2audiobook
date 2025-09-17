@@ -19,10 +19,10 @@ image = (
         "build-essential",
         "python3-dev"
     )
+    .run_commands("curl -LsSf https://astral.sh/uv/install.sh | sh")
     .run_commands("curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y")
-    .run_commands("git clone -b modal https://github.com/hunguy/ebook2audiobook /tmp/repo")
-    .run_commands("uv sync /tmp/repo")
-    .run_commands("source /tmp/repo/venv/bin/activate")
+    .run_commands("git clone -b modal https://github.com/hunguy/ebook2audiobook")
+    # .run_commands("cd ebook2audiobook && pwd && uv sync && . .venv/bin/activate")
 )
 # Persisted volume for input and output
 volume = modal.Volume.from_name("ebook2audio-data", create_if_missing=True)
@@ -38,13 +38,8 @@ def convert(ebook_filename: str) -> str:
 
     # Run the ebook2audiobook script in headless mode
     cmd = [
-        "python", "app.py",
-        "--headless",
-        "--ebook", f"{work_dir / ebook_filename}",
-        "--output_dir", str(audiobooks_dir),
-        "--output_format", "m4b",
-        "--tts_engine", "XTTSv2",
-        "--device", "gpu"
+        # "bash", "-c", f"ls -al {repo_dir}"
+        "bash", "-c", f"cd {repo_dir} && uv sync && source .venv/bin/activate && python app.py --headless --ebook '{work_dir / ebook_filename}' --output_dir '{audiobooks_dir}' --output_format m4b --tts_engine XTTSv2 --device cpu"
     ]
 
     process = subprocess.Popen(cmd, cwd=repo_dir, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
